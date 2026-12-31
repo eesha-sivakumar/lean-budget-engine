@@ -2,6 +2,8 @@
 
 A formally verified financial calculation engine built with **Lean 4**, extending the recurring expense and budgeting functionality of my Flash Financial Savings application.
 
+**[View Live Website](https://eesha-sivakumar.github.io/lean-budget-engine/)** | **[View Source Code](https://github.com/eesha-sivakumar/lean-budget-engine)**
+
 ## Overview
 
 Lean Budget Engine explores how formal verification can improve the reliability of financial software. It implements budgeting calculations, recurring payment schedules, calendar date handling, and input validation, alongside mathematical theorems that establish important properties of the implementation.
@@ -16,6 +18,17 @@ The project builds on the recurring expense functionality developed for Flash Fi
 - **Anchor-day preservation:** Maintains the original scheduled day when advancing payments across months of different lengths.
 - **Input validation:** Rejects invalid calendar dates, zero recurrence intervals, and zero anchor days.
 - **Payment records:** Creates and advances recurring payment records while preserving expense IDs and payment amounts.
+
+## Live Demo
+
+The project website includes interactive demonstrations of:
+
+- Expense total calculations.
+- Recurring expense cost calculations.
+- Monthly payment date generation with anchor-day preservation.
+- Leap-year checking.
+
+The interactive website demonstrations are implemented in JavaScript and illustrate the financial logic modeled in the Lean project.
 
 ## Formal Verification
 
@@ -38,6 +51,7 @@ These proofs use Lean's type system and theorem-proving capabilities to verify p
 - Theorem proving
 - Formal verification
 - Mathematical reasoning
+- HTML, CSS, and JavaScript (interactive project website)
 
 ## Getting Started
 
