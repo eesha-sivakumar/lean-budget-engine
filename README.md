@@ -79,4 +79,4 @@ Together, the projects demonstrate an interest in both practical software engine
 
 ## Author
 
-Computer Science student at the University of Colorado Boulder.
+Eesha Sivakumar, Computer Science student at the University of Colorado Boulder.
