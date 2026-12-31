@@ -1,0 +1,10 @@
+name = "BudgetEngine"
+version = "0.1.0"
+defaultTargets = ["budgetengine"]
+
+[[lean_lib]]
+name = "BudgetEngine"
+
+[[lean_exe]]
+name = "budgetengine"
+root = "Main"
