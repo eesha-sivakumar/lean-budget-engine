@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lean Budget Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lean Budget Engine</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#demo">Demo</a>
+            <a href="#theorems">Theorems</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#verification">Verification</a>
+            <a href="https://github.com/eesha-sivakumar/lean-budget-engine"
+               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <p class="eyebrow">
+                LEAN 4 · FORMAL VERIFICATION · FINANCIAL SOFTWARE
+            </p>
+
+            <h1>
+                Making financial<br>
+                calculations <span>reliable.</span>
+            </h1>
+
+            <p class="intro">
+                A formally verified budgeting engine built with Lean 4.
+                Exploring how mathematical proofs can improve the reliability
+                of financial calculations and recurring payment schedules.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#demo" class="primary-button">Explore the Demo</a>
+                <a href="https://github.com/eesha-sivakumar/lean-budget-engine"
+                   target="_blank" rel="noopener noreferrer"
+                   class="secondary-button">View Source ↗</a>
+            </div>
+        </section>
+
+
+        <!-- FEATURES -->
+        <section id="features">
+            <p class="eyebrow">01 — CAPABILITIES</p>
+            <h2>What the engine handles.</h2>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>Expense Calculations</h3>
+                    <p>Calculate expense totals and reason about financial amounts.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Recurring Payments</h3>
+                    <p>Represent weekly, biweekly, monthly, and yearly expenses.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Calendar Logic</h3>
+                    <p>Handle leap years, month lengths, and end-of-month dates.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>Formal Verification</h3>
+                    <p>Use Lean 4 theorems to establish properties of financial logic.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE DEMOS -->
+        <section id="demo">
+            <p class="eyebrow">02 — INTERACTIVE DEMO</p>
+            <h2>Try the calculations.</h2>
+            <p>Explore the budgeting calculations with interactive examples.</p>
+
+            <div class="demo-panel">
+                <h3>Expense Calculator</h3>
+
+                <label for="expenses">Expenses (separate amounts with commas)</label>
+                <input id="expenses" type="text" value="2500, 1500, 3000">
+
+                <button id="calculate-button">Calculate Total</button>
+
+                <div class="result">
+                    <span>Total expenses</span>
+                    <strong id="total">$7,000</strong>
+                </div>
+            </div>
+
+            <div class="demo-panel">
+                <h3>Recurring Expense Calculator</h3>
+
+                <label for="recurring-amount">Payment amount ($)</label>
+                <input id="recurring-amount" type="number"
+                       min="0" step="0.01" value="15">
+
+                <label for="frequency">Payment frequency</label>
+                <select id="frequency">
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Biweekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+
+                <button id="recurring-button">Calculate Recurring Cost</button>
+
+                <div class="result">
+                    <span>Monthly cost</span>
+                    <strong id="monthly-cost">$15.00</strong>
+                </div>
+
+                <div class="result">
+                    <span>Annual cost</span>
+                    <strong id="annual-cost">$180.00</strong>
+                </div>
+            </div>
+
+            <div class="demo-panel">
+                <h3>Monthly Payment Date Calculator</h3>
+
+                <p>
+                    See how monthly recurring payments handle months
+                    with different numbers of days.
+                </p>
+
+                <label for="start-date">Starting payment date</label>
+                <input id="start-date" type="date" value="2027-01-31">
+
+                <label for="number-of-payments">Number of payments</label>
+                <input id="number-of-payments" type="number"
+                       min="1" max="24" value="4">
+
+                <button id="calendar-button">Generate Payment Schedule</button>
+
+                <div id="calendar-results" class="schedule-results"
+                     aria-live="polite">
+                    <p>Your payment dates will appear here.</p>
+                </div>
+            </div>
+
+            <div class="demo-panel">
+                <h3>Leap Year Checker</h3>
+
+                <label for="leap-year">Enter a year</label>
+                <input id="leap-year" type="number" min="1" value="2028">
+
+                <button id="leap-button">Check Year</button>
+
+                <div class="result">
+                    <span>Result</span>
+                    <strong id="leap-result">Not checked</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- THEOREM SHOWCASE -->
+        <section id="theorems">
+            <p class="eyebrow">03 — THEOREM SHOWCASE</p>
+            <h2>Properties established with Lean.</h2>
+
+            <p>
+                Examples of properties formally established in the Lean 4 implementation.
+            </p>
+
+            <div class="theorem-grid">
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 01</span>
+                    <h3>Expense totals are monotonic</h3>
+                    <p>
+                        Adding a new expense to a list never decreases
+                        the overall expense total.
+                    </p>
+                    <code>adding_expense_never_decreases_total</code>
+                </div>
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 02</span>
+                    <h3>Zero-month advancement</h3>
+                    <p>
+                        Advancing a recurring payment by zero months
+                        preserves the original payment.
+                    </p>
+                    <code>advancing_zero_months_preserves_payment</code>
+                </div>
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 03</span>
+                    <h3>Valid calendar dates</h3>
+                    <p>
+                        A valid calendar date has a month and day
+                        within the appropriate calendar ranges.
+                    </p>
+                    <code>valid_date_day_in_range</code>
+                </div>
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 04</span>
+                    <h3>Weekly recurrence</h3>
+                    <p>
+                        Weekly recurrence advances a date by seven
+                        days multiplied by the recurrence interval.
+                    </p>
+                    <code>weekly_recurrence_advances_seven_days</code>
+                </div>
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 05</span>
+                    <h3>Payment creation preserves data</h3>
+                    <p>
+                        Creating a payment from an expense preserves
+                        its expense ID and amount.
+                    </p>
+                    <code>created_payment_preserves_expense_amount</code>
+                </div>
+
+                <div class="theorem-card">
+                    <span class="theorem-number">THEOREM 06</span>
+                    <h3>Payment association is preserved</h3>
+                    <p>
+                        Monthly advancement preserves the relationship
+                        between a payment and its expense.
+                    </p>
+                    <code>monthly_advancement_preserves_expense_match</code>
+                </div>
+
+            </div>
+
+            <a href="https://github.com/eesha-sivakumar/lean-budget-engine/blob/main/BudgetEngine/Basic.lean"
+               target="_blank" rel="noopener noreferrer"
+               class="secondary-button theorem-link">
+                Explore Lean Source Code ↗
+            </a>
+        </section>
+
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture">
+            <p class="eyebrow">04 — PROJECT ARCHITECTURE</p>
+            <h2>From application logic to formal proofs.</h2>
+
+            <p class="architecture-intro">
+                This project builds on financial functionality explored
+                in Flash Financial Savings, extending the work into
+                formal verification with Lean 4.
+            </p>
+
+            <div class="architecture-grid">
+
+                <div class="architecture-card">
+                    <span class="architecture-label">ORIGINAL APPLICATION</span>
+
+                    <h3>Flash Financial Savings</h3>
+
+                    <p>
+                        A full-stack budgeting application with expense
+                        tracking and recurring expense functionality.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span>JavaScript</span>
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>PostgreSQL</span>
+                    </div>
+
+                    <a href="https://github.com/IanSob/CSCI3308-GroupProject-BudgetApp"
+                       target="_blank" rel="noopener noreferrer">
+                        View application repository ↗
+                    </a>
+                </div>
+
+                <div class="architecture-arrow">→</div>
+
+                <div class="architecture-card">
+                    <span class="architecture-label">FORMAL VERIFICATION PROJECT</span>
+
+                    <h3>Lean Budget Engine</h3>
+
+                    <p>
+                        A separate Lean 4 implementation that models
+                        financial calculations, recurring payment
+                        behavior, and calendar logic with formal proofs.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span>Lean 4</span>
+                        <span>Theorem Proving</span>
+                        <span>Formal Verification</span>
+                        <span>GitHub Actions</span>
+                    </div>
+
+                    <a href="https://github.com/eesha-sivakumar/lean-budget-engine"
+                       target="_blank" rel="noopener noreferrer">
+                        View Lean repository ↗
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="architecture-note">
+                <strong>How they relate</strong>
+                <p>
+                    The Lean project independently represents and verifies
+                    selected financial rules inspired by the budgeting
+                    application's functionality. The two projects are not
+                    currently connected through a shared runtime or API.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FORMAL VERIFICATION -->
+        <section id="verification">
+            <p class="eyebrow">05 — FORMAL VERIFICATION</p>
+            <h2>Beyond testing.</h2>
+
+            <p>
+                Traditional tests check selected examples. Formal verification
+                uses mathematical proofs to establish that specified properties
+                hold for all inputs covered by a theorem's assumptions.
+            </p>
+
+            <ul>
+                <li>Mathematical properties expressed as Lean theorems.</li>
+                <li>Proofs checked by the Lean 4 compiler.</li>
+                <li>Calendar edge cases handled through explicit date logic.</li>
+                <li>Invalid recurrence inputs rejected through validation.</li>
+            </ul>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Built with Lean 4 · Computer Science @ CU Boulder</p>
+
+        <a href="https://github.com/eesha-sivakumar/lean-budget-engine"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
