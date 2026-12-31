@@ -87,8 +87,7 @@ Together, the projects demonstrate an interest in both practical software engine
 ## Future Improvements
 
 - Expand formal proofs for calendar advancement and recurrence validity.
-- Strengthen verification of monthly and yearly scheduling behavior.
-- Add additional properties for payment processing and expense calculations.
+- Add additional verification properties for financial calculations and payment processing.
 - Explore integration between the Lean engine and the existing budgeting application.
 
 ## Author
