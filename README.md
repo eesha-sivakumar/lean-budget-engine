@@ -41,6 +41,8 @@ The engine includes Lean 4 theorems that establish properties of its implementat
 - Recurrence advancement follows the specified weekly and biweekly day intervals.
 - Creating a payment preserves its associated expense ID and amount.
 - Monthly payment advancement preserves the payment's expense association and amount.
+- Processing the same payment twice does not create duplicate records.
+- Processing invalid payments preserves existing payment records.
 
 These proofs use Lean's type system and theorem-proving capabilities to verify properties rather than relying exclusively on example-based testing.
 
@@ -63,18 +65,22 @@ Install Lean 4 and Lake.
 
 Clone the repository:
 
-```bash
 git clone https://github.com/eesha-sivakumar/lean-budget-engine.git
 cd lean-budget-engine
-```
 
-Compile the main implementation:
+Build the project:
 
-```bash
+lake build
+
+Run the executable:
+
+lake exe budgetengine
+
+To compile and evaluate the main implementation directly:
+
 lake env lean BudgetEngine/Basic.lean
-```
 
-The file includes example evaluations using `#eval` to demonstrate financial calculations, recurring payment schedules, and calendar behavior.
+The implementation includes example evaluations using `#eval` to demonstrate financial calculations, recurring payment schedules, and calendar behavior.
 
 ## Connection to Flash Financial Savings
 
